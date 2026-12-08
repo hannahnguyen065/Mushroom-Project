@@ -1,2 +1,172 @@
-# Mushroom-Project
-Binary Prediction of Poisonous Mushrooms - DATA 3402 Final Project
+# Binary Prediction of Poisonous Mushrooms
+
+This project uses machine learning to predict whether a mushroom is edible or poisonous using the [Binary Prediction of Poisonous Mushrooms Kaggle dataset](https://www.kaggle.com/competitions/playground-series-s4e8).
+
+## Overview
+
+The goal of this project is to determine whether a mushroom is edible or poisonous based on its physical characteristics. This problem is approached as a binary classification task. Three machine learning models were trained and compared: Logistic Regression, Decision Tree, and Random Forest.
+
+Random Forest performed the best, achieving a testing accuracy of 99.215% and a Matthews Correlation Coefficient (MCC) of 0.9842.
+
+## Summary of Work Done
+
+### Data
+
+The dataset comes from the Kaggle Playground Series, Season 4, Episode 8.
+
+- Original training dataset: 3,116,945 rows and 22 columns
+- Original testing dataset: 2,077,964 rows and 21 columns
+- Number of original input features: 20
+- Target variable: class
+- Numerical features: 3
+- Categorical input features: 17
+
+The numerical features include cap diameter, stem height, and stem width. Some categorical features include cap shape, cap color, gill color, habitat, and season.
+
+The target variable contains two classes:
+
+- e = edible
+- p = poisonous
+
+Since the original dataset was large, a random sample of 100,000 observations was selected to reduce computation time. The sample was divided into 80,000 training observations and 20,000 testing observations.
+
+### Preprocessing / Clean Up
+
+Before training the models, I checked the dataset for missing values, duplicate rows, and inconsistent categories.
+
+No duplicate rows were found, even after excluding the ID column. Several features contained a large percentage of missing values, especially veil-type, stem-root, veil-color, and spore-print-color.
+
+The following preprocessing steps were performed:
+
+- Selected a random sample of 100,000 rows.
+- Removed the ID column because it was not useful for prediction.
+- Replaced invalid categories in has-ring and does-bruise-or-bleed with missing values.
+- Filled missing categorical values with "Unknown."
+- Used training medians to handle any missing numerical values.
+- Encoded edible as 0 and poisonous as 1.
+- Used an 80/20 stratified training and testing split.
+- Applied one-hot encoding to categorical features.
+- Used StandardScaler for Logistic Regression.
+
+After encoding, both datasets contained 214 input features and no remaining missing values.
+
+### Data Visualization
+
+Several visualizations were created to better understand the dataset.
+
+**Class Distribution**
+
+The dataset contains approximately 54.71% poisonous mushrooms and 45.29% edible mushrooms. Although poisonous mushrooms are slightly more common, the two classes are relatively balanced.
+
+**Missing Values**
+
+The missing values chart shows that several features have a high percentage of missing information. Veil-type has the highest percentage at approximately 94.88%.
+
+**Numerical Feature Distributions**
+
+Histograms were created for cap diameter, stem height, and stem width. The distributions are right-skewed, meaning most mushrooms have smaller measurements, while fewer mushrooms have extremely large measurements.
+
+**Correlation Heatmap**
+
+Cap diameter and stem width have the strongest positive correlation of 0.75. Stem height has a weaker positive correlation of approximately 0.36 with both features.
+
+The average numerical measurements also showed that edible mushrooms generally had larger cap diameters and wider stems than poisonous mushrooms in this dataset.
+
+### Problem Formulation
+
+This project is a supervised machine learning problem involving binary classification.
+
+**Input:** Physical and environmental characteristics of mushrooms.
+
+**Output:** A prediction of whether the mushroom is edible (0) or poisonous (1).
+
+Three classification models were selected:
+
+- **Logistic Regression:** Used as a simple starting model to evaluate classification performance.
+- **Decision Tree:** Selected because it can capture nonlinear relationships and interactions between features.
+- **Random Forest:** Selected because combining multiple decision trees can improve prediction accuracy and reduce overfitting compared to a single decision tree.
+
+The Logistic Regression model used a maximum of 1,000 iterations. Decision Tree used a random state of 42, while Random Forest used 100 trees and a random state of 42.
+
+### Training
+
+The models were trained using Python in a Kaggle Notebook. The data was divided into 80% training and 20% testing using stratified sampling to maintain similar class proportions.
+
+Logistic Regression was trained using standardized data, while Decision Tree and Random Forest were trained using the unscaled encoded data.
+
+One challenge was the large size of the original dataset. To make training more manageable, I used a random sample of 100,000 observations. Missing values and inconsistent categories were also addressed before model training.
+
+### Performance Comparison
+
+The models were evaluated using accuracy, precision, recall, F1-score, Matthews Correlation Coefficient (MCC), and confusion matrices.
+
+Accuracy measures the proportion of correctly classified observations. MCC measures classification performance by considering all four outcomes of the confusion matrix.
+
+| Model | Training Accuracy | Testing Accuracy | MCC |
+|---|---:|---:|---:|
+| Logistic Regression | 85.26% | 85.10% | 0.6998 |
+| Decision Tree | 100.00% | 97.88% | 0.9572 |
+| Random Forest | 99.99875% | 99.215% | 0.9842 |
+
+Random Forest achieved the highest testing accuracy and MCC score. Decision Tree also performed well but showed signs of overfitting because its training accuracy was 100%.
+
+Logistic Regression had the lowest accuracy, suggesting that the relationships between mushroom characteristics and their classes may be more complex than a linear model can capture.
+
+Confusion matrices were created to compare correct and incorrect predictions. A feature importance chart was also created to identify the ten most important encoded features used by Random Forest.
+
+### Conclusions
+
+Random Forest was the best-performing model for this dataset, followed by Decision Tree and Logistic Regression. The results suggest that tree-based models are more effective at capturing relationships between mushroom characteristics and their classification.
+
+Overall, the project demonstrated how data cleaning, preprocessing, visualization, and machine learning can be used to solve a binary classification problem.
+
+Although the models achieved high accuracy on this dataset, they should not be used to determine whether real wild mushrooms are safe to eat.
+
+### Future Work
+
+Future improvements could include training on a larger sample, tuning model hyperparameters, and testing additional classification models such as XGBoost. It would also be useful to investigate how removing features with high percentages of missing values affects model performance.
+
+## How to Reproduce Results
+
+### Overview of Files in Repository
+
+- `README.md`: Contains the project overview, methodology, results, and conclusions.
+- `mushroom-project.ipynb`: Contains the complete Python code for data exploration, preprocessing, visualization, model training, and evaluation.
+
+### Software Setup
+
+The project was completed using Python in Kaggle Notebooks.
+
+The following libraries are required:
+
+- pandas
+- numpy
+- matplotlib
+- seaborn
+- scikit-learn
+
+These libraries are available in the Kaggle Notebook environment.
+
+### Data
+
+The dataset can be downloaded from:
+
+https://www.kaggle.com/competitions/playground-series-s4e8/data
+
+### Training
+
+1. Open the mushroom-project.ipynb notebook in Kaggle.
+2. Add the Binary Prediction of Poisonous Mushrooms competition dataset.
+3. Make sure the dataset path matches the path in the notebook.
+4. Run all cells in order.
+5. The notebook will clean the data, create visualizations, and train the three classification models.
+
+### Performance Evaluation
+
+After training, the notebook calculates accuracy, MCC, precision, recall, and F1-score. It also generates confusion matrices, a model comparison chart, and a Random Forest feature importance chart.
+
+## Citations
+
+Kaggle. (2024). *Binary prediction of poisonous mushrooms: Playground Series, Season 4, Episode 8.* https://www.kaggle.com/competitions/playground-series-s4e8
+
+Scikit-learn. *Scikit-learn documentation.* https://scikit-learn.org/stable/
