@@ -6,7 +6,7 @@ This project uses machine learning to predict whether a mushroom is edible or po
 
 The goal of this project is to determine whether a mushroom is edible or poisonous based on its physical characteristics. This problem is approached as a binary classification task. Three machine learning models were trained and compared: Logistic Regression, Decision Tree, and Random Forest.
 
-Random Forest performed the best, achieving a testing accuracy of 99.215% and a Matthews Correlation Coefficient (MCC) of 0.9842.
+Random Forest performed the best, achieving a testing accuracy of 99.18% and a Matthews Correlation Coefficient (MCC) of 0.983464.
 
 ## Summary of Work Done
 
@@ -28,7 +28,7 @@ The target variable contains two classes:
 - e = edible
 - p = poisonous
 
-Since the original dataset was large, a random sample of 100,000 observations was selected to reduce computation time. The sample was divided into 80,000 training observations and 20,000 testing observations.
+Since the original dataset was large, a random sample of 100,000 observations was selected to reduce computation time. The sample was divided into 60,000 training observations, 20,000 validation observations, and 20,000 testing observations.
 
 ### Preprocessing / Clean Up
 
@@ -44,11 +44,11 @@ The following preprocessing steps were performed:
 - Filled missing categorical values with "Unknown."
 - Used training medians to handle any missing numerical values.
 - Encoded edible as 0 and poisonous as 1.
-- Used an 80/20 stratified training and testing split.
+- Used a 60/20/20 stratified training, validation, and testing split with a random state of 42.
 - Applied one-hot encoding to categorical features.
 - Used StandardScaler for Logistic Regression.
 
-After encoding, both datasets contained 214 input features and no remaining missing values.
+After one-hot encoding, the training, validation, and testing sets each contained 202 input features and no remaining missing values. The validation and testing columns were aligned with the training columns.
 
 ### Data Visualization
 
@@ -90,7 +90,7 @@ The Logistic Regression model used a maximum of 1,000 iterations. Decision Tree 
 
 ### Training
 
-The models were trained using Python in a Kaggle Notebook. The data was divided into 80% training and 20% testing using stratified sampling to maintain similar class proportions.
+The models were trained using Python in a Kaggle Notebook. The data was divided into 60% training, 20% validation, and 20% testing using stratified sampling to maintain similar class proportions. The current notebook creates a validation set but does not use it for model selection or tuning. Model performance is calculated on the testing set.
 
 Logistic Regression was trained using standardized data, while Decision Tree and Random Forest were trained using the unscaled encoded data.
 
@@ -104,11 +104,11 @@ Accuracy measures the proportion of correctly classified observations. MCC measu
 
 | Model | Training Accuracy | Testing Accuracy | MCC |
 |---|---:|---:|---:|
-| Logistic Regression | 85.26% | 85.10% | 0.6998 |
-| Decision Tree | 100.00% | 97.88% | 0.9572 |
-| Random Forest | 99.99875% | 99.215% | 0.9842 |
+| Logistic Regression | 85.24% | 85.085% | 0.699552 |
+| Decision Tree | 100.00% | 97.88% | 0.957218 |
+| Random Forest | 99.9967% | 99.18% | 0.983464 |
 
-Random Forest achieved the highest testing accuracy and MCC score. Decision Tree also performed well but showed signs of overfitting because its training accuracy was 100%.
+Random Forest achieved the highest testing accuracy and MCC. Decision Tree also performed well but showed signs of overfitting, with 100% training accuracy and 97.88% testing accuracy.
 
 Logistic Regression had the lowest accuracy, suggesting that the relationships between mushroom characteristics and their classes may be more complex than a linear model can capture.
 
@@ -116,7 +116,7 @@ Confusion matrices were created to compare correct and incorrect predictions. A 
 
 ### Conclusions
 
-Random Forest was the best-performing model for this dataset, followed by Decision Tree and Logistic Regression. The results suggest that tree-based models are more effective at capturing relationships between mushroom characteristics and their classification.
+Random Forest performed best, followed by Decision Tree and Logistic Regression. This suggests that tree-based models may be more effective at capturing relationships between mushroom characteristics and their classification. Since the models were compared on the testing set, a separate evaluation would be needed to independently confirm the selected model's performance.
 
 Overall, the project demonstrated how data cleaning, preprocessing, visualization, and machine learning can be used to solve a binary classification problem.
 
@@ -124,14 +124,14 @@ Although the models achieved high accuracy on this dataset, they should not be u
 
 ### Future Work
 
-Future improvements could include training on a larger sample, tuning model hyperparameters, and testing additional classification models such as XGBoost. It would also be useful to investigate how removing features with high percentages of missing values affects model performance.
+Future improvements could include training on a larger sample, using the validation set to tune model hyperparameters, and testing additional classification models such as XGBoost. It would also be useful to investigate how removing features with high percentages of missing values affects model performance.
 
 ## How to Reproduce Results
 
 ### Overview of Files in Repository
 
 - `README.md`: Contains the project overview, methodology, results, and conclusions.
-- `mushroom-project.ipynb`: Contains the complete Python code for data exploration, preprocessing, visualization, model training, and evaluation.
+- `mushroom-project (2).ipynb`: Contains the complete Python code for data exploration, preprocessing, visualization, model training, and evaluation.
 
 ### Software Setup
 
@@ -155,7 +155,7 @@ https://www.kaggle.com/competitions/playground-series-s4e8/data
 
 ### Training
 
-1. Open the mushroom-project.ipynb notebook in Kaggle.
+1. Open the latest notebook, mushroom-project (2).ipynb, in Kaggle.
 2. Add the Binary Prediction of Poisonous Mushrooms competition dataset.
 3. Make sure the dataset path matches the path in the notebook.
 4. Run all cells in order.
