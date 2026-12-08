@@ -62,15 +62,26 @@ The dataset contains approximately 54.71% poisonous mushrooms and 45.29% edible 
 
 The missing values chart shows that several features have a high percentage of missing information. Veil-type has the highest percentage at approximately 94.88%.
 
+<img width="818" height="445" alt="Screenshot 2026-12-08 at 3 59 22 PM" src="https://github.com/user-attachments/assets/db18c3a0-c558-489d-8459-8b8fbb10eec0" />
+
+
 **Numerical Feature Distributions**
 
 Histograms were created for cap diameter, stem height, and stem width. The distributions are right-skewed, meaning most mushrooms have smaller measurements, while fewer mushrooms have extremely large measurements.
+
+<img width="632" height="380" alt="Screenshot 2026-12-08 at 4 02 51 PM" src="https://github.com/user-attachments/assets/e2bfdf6b-5d8f-4339-9233-785f91dcd52d" />
+<img width="624" height="385" alt="Screenshot 2026-12-08 at 4 03 40 PM" src="https://github.com/user-attachments/assets/3253217d-3263-41fd-ad93-40b289ef90e6" />
+<img width="637" height="375" alt="Screenshot 2026-12-08 at 4 03 28 PM" src="https://github.com/user-attachments/assets/2b5a2915-d91a-4ba0-8a08-3ded618bde34" />
+
 
 **Correlation Heatmap**
 
 Cap diameter and stem width have the strongest positive correlation of 0.75. Stem height has a weaker positive correlation of approximately 0.36 with both features.
 
 The average numerical measurements also showed that edible mushrooms generally had larger cap diameters and wider stems than poisonous mushrooms in this dataset.
+
+<img width="526" height="432" alt="Screenshot 2026-12-08 at 4 05 07 PM" src="https://github.com/user-attachments/assets/ac8f3a02-0bb9-4d5b-b857-d76fff5bca10" />
+
 
 ### Problem Formulation
 
