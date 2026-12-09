@@ -101,7 +101,7 @@ The Logistic Regression model used a maximum of 1,000 iterations. Decision Tree 
 
 ### Training
 
-The models were trained using Python in a Kaggle Notebook. The data was divided into 60% training, 20% validation, and 20% testing using stratified sampling to maintain similar class proportions. The current notebook creates a validation set but does not use it for model selection or tuning. Model performance is calculated on the testing set.
+The models were trained in a Kaggle Notebook. The data was divided into 60% training, 20% validation, and 20% testing using stratified sampling to maintain similar class proportions. This notebook creates a validation set but does not use it for model selection or tuning. Model performance is calculated on the testing set.
 
 Logistic Regression was trained using standardized data, while Decision Tree and Random Forest were trained using the unscaled encoded data.
 
